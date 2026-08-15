@@ -56,6 +56,71 @@ exports[`sidebar shell snapshots > renders the collapsed rail after the crossfad
         xmlns="http://www.w3.org/2000/svg"
       />
     </button>
+    <nav
+      aria-label="Home navigation"
+      class="homeNav"
+    >
+      <button
+        aria-label="Pull requests"
+        class="homeNavItem"
+        data-extension-id="pull-requests"
+        type="button"
+      >
+        <svg
+          data-content="a31c303c"
+          fill="none"
+          height="18"
+          viewBox="0 0 16 16"
+          width="18"
+          xmlns="http://www.w3.org/2000/svg"
+        />
+      </button>
+      <button
+        aria-label="Sites"
+        class="homeNavItem"
+        data-extension-id="sites"
+        type="button"
+      >
+        <svg
+          data-content="f23fa4b8"
+          fill="none"
+          height="18"
+          viewBox="0 0 14 14"
+          width="18"
+          xmlns="http://www.w3.org/2000/svg"
+        />
+      </button>
+      <button
+        aria-label="Scheduled"
+        class="homeNavItem"
+        data-extension-id="scheduled"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          data-content="8cdf9d14"
+          fill="none"
+          height="18"
+          viewBox="0 0 16 16"
+          width="18"
+        />
+      </button>
+      <button
+        aria-label="Plugins"
+        class="homeNavItem"
+        data-extension-id="plugins"
+        type="button"
+      >
+        <svg
+          data-content="150a89e2"
+          fill="none"
+          height="18"
+          viewBox="0 0 14 14"
+          width="18"
+          xmlns="http://www.w3.org/2000/svg"
+        />
+      </button>
+    </nav>
     <div
       class="regionArea"
     >
@@ -72,6 +137,14 @@ exports[`sidebar shell snapshots > renders the collapsed rail after the crossfad
       >
         <div
           data-slot="sidebar.footer.action"
+          style="display: contents;"
+        />
+      </div>
+      <div
+        class="usageArea"
+      >
+        <div
+          data-slot="sidebar.usage"
           style="display: contents;"
         />
       </div>
@@ -154,6 +227,91 @@ exports[`sidebar shell snapshots > renders the expanded column (wordmark, capsul
         New Session
       </span>
     </button>
+    <nav
+      aria-label="Home navigation"
+      class="homeNav"
+    >
+      <button
+        aria-label="Pull requests"
+        class="homeNavItem"
+        data-extension-id="pull-requests"
+        type="button"
+      >
+        <svg
+          data-content="a31c303c"
+          fill="none"
+          height="16"
+          viewBox="0 0 16 16"
+          width="16"
+          xmlns="http://www.w3.org/2000/svg"
+        />
+        <span
+          class="homeNavLabel"
+        >
+          Pull requests
+        </span>
+      </button>
+      <button
+        aria-label="Sites"
+        class="homeNavItem"
+        data-extension-id="sites"
+        type="button"
+      >
+        <svg
+          data-content="f23fa4b8"
+          fill="none"
+          height="16"
+          viewBox="0 0 14 14"
+          width="16"
+          xmlns="http://www.w3.org/2000/svg"
+        />
+        <span
+          class="homeNavLabel"
+        >
+          Sites
+        </span>
+      </button>
+      <button
+        aria-label="Scheduled"
+        class="homeNavItem"
+        data-extension-id="scheduled"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          data-content="8cdf9d14"
+          fill="none"
+          height="16"
+          viewBox="0 0 16 16"
+          width="16"
+        />
+        <span
+          class="homeNavLabel"
+        >
+          Scheduled
+        </span>
+      </button>
+      <button
+        aria-label="Plugins"
+        class="homeNavItem"
+        data-extension-id="plugins"
+        type="button"
+      >
+        <svg
+          data-content="150a89e2"
+          fill="none"
+          height="16"
+          viewBox="0 0 14 14"
+          width="16"
+          xmlns="http://www.w3.org/2000/svg"
+        />
+        <span
+          class="homeNavLabel"
+        >
+          Plugins
+        </span>
+      </button>
+    </nav>
     <div
       class="regionArea"
     >
@@ -170,6 +328,14 @@ exports[`sidebar shell snapshots > renders the expanded column (wordmark, capsul
       >
         <div
           data-slot="sidebar.footer.action"
+          style="display: contents;"
+        />
+      </div>
+      <div
+        class="usageArea"
+      >
+        <div
+          data-slot="sidebar.usage"
           style="display: contents;"
         />
       </div>
@@ -252,6 +418,91 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
         新会话
       </span>
     </button>
+    <nav
+      aria-label="主页导航"
+      class="homeNav"
+    >
+      <button
+        aria-label="拉取请求"
+        class="homeNavItem"
+        data-extension-id="pull-requests"
+        type="button"
+      >
+        <svg
+          data-content="a31c303c"
+          fill="none"
+          height="16"
+          viewBox="0 0 16 16"
+          width="16"
+          xmlns="http://www.w3.org/2000/svg"
+        />
+        <span
+          class="homeNavLabel"
+        >
+          拉取请求
+        </span>
+      </button>
+      <button
+        aria-label="站点"
+        class="homeNavItem"
+        data-extension-id="sites"
+        type="button"
+      >
+        <svg
+          data-content="f23fa4b8"
+          fill="none"
+          height="16"
+          viewBox="0 0 14 14"
+          width="16"
+          xmlns="http://www.w3.org/2000/svg"
+        />
+        <span
+          class="homeNavLabel"
+        >
+          站点
+        </span>
+      </button>
+      <button
+        aria-label="已安排"
+        class="homeNavItem"
+        data-extension-id="scheduled"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          data-content="8cdf9d14"
+          fill="none"
+          height="16"
+          viewBox="0 0 16 16"
+          width="16"
+        />
+        <span
+          class="homeNavLabel"
+        >
+          已安排
+        </span>
+      </button>
+      <button
+        aria-label="插件"
+        class="homeNavItem"
+        data-extension-id="plugins"
+        type="button"
+      >
+        <svg
+          data-content="150a89e2"
+          fill="none"
+          height="16"
+          viewBox="0 0 14 14"
+          width="16"
+          xmlns="http://www.w3.org/2000/svg"
+        />
+        <span
+          class="homeNavLabel"
+        >
+          插件
+        </span>
+      </button>
+    </nav>
     <div
       class="regionArea"
     >
@@ -268,6 +519,14 @@ exports[`sidebar shell snapshots > renders the expanded column in the default lo
       >
         <div
           data-slot="sidebar.footer.action"
+          style="display: contents;"
+        />
+      </div>
+      <div
+        class="usageArea"
+      >
+        <div
+          data-slot="sidebar.usage"
           style="display: contents;"
         />
       </div>

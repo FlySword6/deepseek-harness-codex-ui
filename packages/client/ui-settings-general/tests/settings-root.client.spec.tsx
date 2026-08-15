@@ -2,12 +2,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { useEffect, useState } from 'react'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import type { SettingsRootComponentProps } from '../src/client/shell-contract.ts'
+import type { SettingsRootComponentProps, SettingsSectionRow } from '../src/client/shell-contract.ts'
 import { SettingsRoot } from '../src/client/SettingsRoot.tsx'
 
 afterEach(cleanup)
 
-type Row = { id: string; order: number; label: string }
+type Row = SettingsSectionRow
 type Step = { id: string; order: number }
 
 /** Slot-content stand-ins: the shell renders whatever the seats contribute. */
@@ -18,13 +18,38 @@ const SEAT_CONTENT: Record<string, string> = {
   'settings.close': 'Close',
 }
 
+const COPY: SettingsRootComponentProps['copy'] = {
+  groupLabels: {
+    personal: 'Personal',
+    integrations: 'Integrations',
+    coding: 'Coding',
+    archived: 'Archived',
+    custom: 'Extensions',
+  },
+  usage: {
+    eyebrow: 'DeepSeek API standard',
+    title: 'Usage and quota',
+    cost: 'Spent',
+    tokens: 'Total tokens',
+    balance: 'Balance',
+    cache: 'Cache hit',
+    prompt: 'Prompt',
+    completion: 'Completion',
+    sync: 'Sync status',
+  },
+  placeholder: {
+    caption: 'Feature shell',
+    title: 'Reserved for implementation.',
+  },
+}
+
 function mount({
   wide = true,
   onboardingActive = true,
   rows = [
-    { id: 'general', order: 0, label: 'General' },
-    { id: 'models', order: 10, label: 'Models' },
-    { id: 'agent-presets', order: 20, label: 'Agent presets' },
+    { id: 'general', order: 0, label: 'General', group: 'personal', hasSection: true },
+    { id: 'models', order: 10, label: 'Models', group: 'personal', hasSection: true },
+    { id: 'agent-presets', order: 20, label: 'Agent presets', group: 'personal', hasSection: true },
   ],
   steps = [
     { id: 'welcome', order: -100 },
@@ -63,6 +88,7 @@ function mount({
       }, [])
       return select(current)
     },
+    copy: COPY,
     renderSlot,
   }
   const view = render(<SettingsRoot {...props} />)
@@ -179,7 +205,7 @@ describe('SettingsPanel navigation', () => {
         { id: 'agent-presets', order: 20, label: 'Agent presets' },
         { id: 'plugins', order: 30, label: 'Plugins' },
         { id: 'contributed', order: 40, label: 'Contributed' },
-      ],
+      ].map(row => ({ ...row, group: row.id === 'plugins' ? 'integrations' : 'personal', hasSection: true }) as Row),
     })
     openPanel()
     // Glyphs carry no id of their own, so the drawn paths are what tells them apart.
@@ -248,7 +274,7 @@ describe('SettingsPanel navigation', () => {
     const { bump } = mount()
     openPanel()
     fireEvent.click(screen.getByRole('button', { name: 'Models' }))
-    bump([{ id: 'general', order: 0, label: 'General' }])
+    bump([{ id: 'general', order: 0, label: 'General', group: 'personal', hasSection: true }])
     expect(screen.queryByRole('button', { name: 'Models' })).toBeNull()
     expect(screen.getByTestId('section-general')).toBeTruthy()
   })

@@ -1,0 +1,118 @@
+.root {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: calc(100% + 8px);
+  min-width: 0;
+  min-height: 46px;
+  margin: 4px -4px 2px;
+  padding: 6px 8px;
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--dsw-alias-border-l2) 70%, #4f6df5 30%);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--dsw-alias-button-elevated-fill) 84%, #4f6df5 16%);
+  color: var(--dsw-alias-label-primary);
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+}
+
+.root:hover {
+  background: color-mix(in srgb, var(--dsw-alias-button-floating-hover) 82%, #4f6df5 18%);
+}
+
+.root:focus-visible,
+.rail:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary);
+  outline-offset: 2px;
+}
+
+.logoBox {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #4f6df5 22%, transparent);
+}
+
+.logoBox img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.title {
+  overflow: hidden;
+  color: var(--dsw-alias-label-primary);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.balance {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.balance strong {
+  color: var(--dsw-alias-label-primary);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 16px;
+}
+
+.rail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 8px 0 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--dsw-alias-border-l2) 58%, #4f6df5 42%);
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+}
+
+.rail:hover {
+  background: color-mix(in srgb, #fff 84%, #4f6df5 16%);
+}
+
+.rail img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}

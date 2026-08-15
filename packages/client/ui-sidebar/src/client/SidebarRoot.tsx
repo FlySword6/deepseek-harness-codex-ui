@@ -19,10 +19,13 @@ import { useEffect, useRef, useState } from 'react'
 import clsx from 'clsx'
 import {
   BrandWordmark, FishLogo,
+  IconBranchOutline16, IconCordisPluginOutline14, IconGlobeOutline14,
   IconNewChatOutline16, IconPanelLeftOutline16,
   Tooltip,
 } from '@deepseek-ai/dsh-client-ui-primitives'
+import type { IconProps } from '@deepseek-ai/dsh-client-ui-primitives'
 import type { SidebarRootComponentProps } from './contract/slots.ts'
+import type { SidebarKey } from './locales.ts'
 import css from './SidebarRoot.module.css'
 
 /** Wide-content unmount delay; matches the 150ms wide-content fade-out. */
@@ -35,6 +38,34 @@ const COLLAPSE_SETTLE_MS = 150
  * edge — on the way to the conversation, or around a portalled menu.
  */
 const SCROLLBAR_LINGER_MS = 2000
+
+export type SidebarHomeNavId = 'pull-requests' | 'sites' | 'scheduled' | 'plugins'
+
+export interface SidebarHomeNavItem {
+  id: SidebarHomeNavId
+  labelKey: SidebarKey
+  icon: (props: IconProps) => JSX.Element
+}
+
+const IconScheduleOutline16 = ({ size = 16, className }: IconProps) => (
+  <svg viewBox="0 0 16 16" width={size} height={size} className={className} fill="none" aria-hidden>
+    <circle cx="8" cy="8" r="5.25" stroke="currentColor" strokeWidth="1.35" />
+    <path d="M8 4.8v3.35l2.25 1.35" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
+export const SIDEBAR_HOME_NAV_ITEMS: readonly SidebarHomeNavItem[] = [
+  { id: 'pull-requests', labelKey: 'home.pullRequests', icon: IconBranchOutline16 },
+  { id: 'sites', labelKey: 'home.sites', icon: IconGlobeOutline14 },
+  { id: 'scheduled', labelKey: 'home.scheduled', icon: IconScheduleOutline16 },
+  { id: 'plugins', labelKey: 'home.plugins', icon: IconCordisPluginOutline14 },
+]
+
+function emitHomeNav(item: SidebarHomeNavItem): void {
+  window.dispatchEvent(new CustomEvent('dsh/sidebar-home-nav', {
+    detail: { id: item.id },
+  }))
+}
 
 /**
  * Render the sidebar column shell.
@@ -170,6 +201,27 @@ export function SidebarRoot({
         </button>
       </Tooltip>
 
+      <nav className={css.homeNav} aria-label={t('home.nav')}>
+        {SIDEBAR_HOME_NAV_ITEMS.map((item) => {
+          const Icon = item.icon
+          const label = t(item.labelKey)
+          return (
+            <Tooltip key={item.id} label={label} delayMs={500} disabled={wide}>
+              <button
+                type="button"
+                className={css.homeNavItem}
+                aria-label={label}
+                data-extension-id={item.id}
+                onClick={() => { emitHomeNav(item) }}
+              >
+                <Icon size={wide ? 16 : 18} />
+                {wide && <span className={css.homeNavLabel}>{label}</span>}
+              </button>
+            </Tooltip>
+          )
+        })}
+      </nav>
+
       {/* The browsing region fills the column between the controls and the
           foot in both states; its rail icon column rides the same slot. */}
       <div className={css.regionArea}>
@@ -179,10 +231,13 @@ export function SidebarRoot({
         })}
       </div>
 
-      {/* Footer actions stack above Settings in both sidebar widths. */}
+      {/* Footer actions stack above the DeepSeek quota and Settings controls. */}
       <div className={css.footArea}>
         <div className={css.footerActions}>
           {renderSlot('sidebar.footer.action', { wide })}
+        </div>
+        <div className={css.usageArea}>
+          {renderSlot('sidebar.usage', { wide })}
         </div>
         <div className={css.settingsArea}>
           {renderSlot('sidebar.settings', { wide })}

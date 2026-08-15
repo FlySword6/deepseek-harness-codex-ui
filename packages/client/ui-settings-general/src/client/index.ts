@@ -18,15 +18,25 @@ import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
 // Type-only: pulls ctx.locale into this program.
 import type {} from '@deepseek-ai/dsh-client-locale/client'
 import type {
-  SettingsOnboardingStep, SettingsRootInjected, SettingsSectionRow,
+  SettingsOnboardingStep, SettingsRootInjected,
 } from './shell-contract.ts'
 import { SettingsRoot } from './SettingsRoot.tsx'
+import { SidebarUsageQuota } from './SidebarUsageQuota.tsx'
+import type { SidebarUsageQuotaInjected } from './SidebarUsageQuota.tsx'
 import { CloseLabel, HeaderContent, TriggerContent } from './chrome.tsx'
 import { GeneralSection } from './GeneralSection.tsx'
 import { SettingsDocumentAction } from './SettingsDocumentAction.tsx'
 import type { SettingsDocumentActionInjected } from './SettingsDocumentAction.tsx'
 import { refreshDocumentIfLoaded, SettingsDocumentStore } from './settings-document-store.ts'
 import { en, zh, type SettingsKey } from './locales.ts'
+import {
+  buildSettingsRows,
+  type SettingsNavigationActionKey,
+  type SettingsNavigationLabelKey,
+  type SettingsNavigationStatusKey,
+  type SettingsNavigationSummaryKey,
+} from './settings-navigation.ts'
+import { PLACEHOLDER_DEEPSEEK_USAGE } from './usage-contract.ts'
 
 export type {
   CloseLabelProps, HeaderContentProps, TriggerContentProps,
@@ -88,10 +98,35 @@ export function apply(ctx: ClientContext): void {
   // key includes the locale revision and subscribers ride both sources.
   let rowsVersion = -1
   let rowsRevision = -1
-  let rows: readonly SettingsSectionRow[] = []
+  let rows: ReturnType<typeof buildSettingsRows> = []
   let onboardingVersion = -1
   let onboardingSteps: readonly SettingsOnboardingStep[] = []
+  const shellCopy = (): SettingsRootInjected['copy'] => ({
+    groupLabels: {
+      personal: t('group.personal'),
+      integrations: t('group.integrations'),
+      coding: t('group.coding'),
+      archived: t('group.archived'),
+      custom: t('group.custom'),
+    },
+    usage: {
+      eyebrow: t('usage.eyebrow'),
+      title: t('usage.title'),
+      cost: t('usage.cost'),
+      tokens: t('usage.tokens'),
+      balance: t('usage.balance'),
+      cache: t('usage.cache'),
+      prompt: t('usage.prompt'),
+      completion: t('usage.completion'),
+      sync: t('usage.sync'),
+    },
+    placeholder: {
+      caption: t('placeholder.caption'),
+      title: t('placeholder.title'),
+    },
+  })
   const shellInjected = (): SettingsRootInjected => ({
+    copy: shellCopy(),
     hooks: {
       sections: {
         getSnapshot: () => {
@@ -100,7 +135,7 @@ export function apply(ctx: ClientContext): void {
           if (version !== rowsVersion || revision !== rowsRevision) {
             rowsVersion = version
             rowsRevision = revision
-            rows = ctx.slots.entries('settings.section')
+            const contributedRows = ctx.slots.entries('settings.section')
               .map(e => ({
                 /* v8 ignore next -- list-slot registration requires id (SlotCore rejects an entry without one) */
                 id: e.options.id ?? '',
@@ -108,6 +143,12 @@ export function apply(ctx: ClientContext): void {
                 label: resolveSlotLabel(e.options.label) ?? '',
               }))
               .sort((a, b) => a.order - b.order)
+            rows = buildSettingsRows(contributedRows, {
+              label: key => t(key as SettingsNavigationLabelKey),
+              summary: key => t(key as SettingsNavigationSummaryKey),
+              action: key => t(key as SettingsNavigationActionKey),
+              status: key => t(key as SettingsNavigationStatusKey),
+            })
           }
           return rows
         },
@@ -151,6 +192,14 @@ export function apply(ctx: ClientContext): void {
     },
     inject: shellInjected,
   }, SettingsRoot))
+  ctx.slots.inject('sidebar.usage', () => ctx.slots.register({
+    name: 'sidebar.usage',
+    locale: NS,
+    inject: (): SidebarUsageQuotaInjected => ({
+      usage: PLACEHOLDER_DEEPSEEK_USAGE,
+      copy: shellCopy().usage,
+    }),
+  }, SidebarUsageQuota))
 
   ctx.slots.inject('settings.trigger', () =>
     ctx.slots.register({ name: 'settings.trigger', locale: NS }, TriggerContent))

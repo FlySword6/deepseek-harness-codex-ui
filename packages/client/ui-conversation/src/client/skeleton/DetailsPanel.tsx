@@ -7,10 +7,18 @@
 // session snapshot — no data of its own.
 
 import { Fragment } from 'react'
-import { CodeBlock } from '@deepseek-ai/dsh-client-ui-primitives'
+import type { ComponentType } from 'react'
+import {
+  CodeBlock,
+  IconBrowseOutline16,
+  IconCodeOutline16,
+  IconFolderOpenOutline16,
+  IconNewChatOutline16,
+} from '@deepseek-ai/dsh-client-ui-primitives'
 import { shallowEqual } from '@deepseek-ai/dsh-client-runtime/client'
 import type { ConversationSnapshot, RunningToolCall, ToolCallBlock, ToolResultNode } from '@deepseek-ai/dsh-client-runtime/client'
 import type { DetailsSlotProps } from '../contract/slots.ts'
+import type { ConversationKey } from '../locales.ts'
 import { findToolCall } from '../chat/tool-node-reader.ts'
 import css from './DetailsPanel.module.css'
 
@@ -29,6 +37,20 @@ interface CallMaterial {
   argsRaw: string | null
   block: ToolCallBlock
 }
+
+interface SidePanelItem {
+  id: string
+  labelKey: ConversationKey
+  shortcut: string
+  icon: ComponentType<{ size?: number; className?: string }>
+}
+
+const SIDE_PANEL_ITEMS: readonly SidePanelItem[] = [
+  { id: 'files', labelKey: 'sidePanel.files', shortcut: 'Ctrl+P', icon: IconFolderOpenOutline16 },
+  { id: 'side-chat', labelKey: 'sidePanel.chat', shortcut: 'Ctrl+Alt+S', icon: IconNewChatOutline16 },
+  { id: 'browser', labelKey: 'sidePanel.browser', shortcut: 'Ctrl+T', icon: IconBrowseOutline16 },
+  { id: 'terminal', labelKey: 'sidePanel.terminal', shortcut: 'Ctrl+`', icon: IconCodeOutline16 },
+]
 
 /** Material of a settled result node (native call or run_code sub-dispatch). */
 function settledMaterial(node: ToolResultNode, callId: string): CallMaterial {
@@ -63,6 +85,35 @@ function rawResultText(block: ToolCallBlock): string {
   return parts.join('\n')
 }
 
+function SidePanelShell({ t }: { t: DetailsPanelProps['t'] }) {
+  return (
+    <div className={css.sideShell}>
+      <div className={css.sideMenu} aria-label={t('sidePanel.title')}>
+        {SIDE_PANEL_ITEMS.map((item) => {
+          const Icon = item.icon
+          return (
+            <button
+              key={item.id}
+              type="button"
+              className={css.sideItem}
+              data-extension-id={item.id}
+              onClick={() => {
+                window.dispatchEvent(new CustomEvent('dsh/side-panel/open', {
+                  detail: { id: item.id },
+                }))
+              }}
+            >
+              <Icon size={16} />
+              <span>{t(item.labelKey)}</span>
+              <kbd>{item.shortcut}</kbd>
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
 export function DetailsPanel({ useSession, useSessions, sessionId, useStore, renderSlot, closeDetails, t }: DetailsPanelProps) {
   const selection = useStore(s => s.selection)
   // Session workspace root: an omitted or relative terminal cwd resolves
@@ -79,11 +130,14 @@ export function DetailsPanel({ useSession, useSessions, sessionId, useStore, ren
     <div className={css.root}>
       <div className={css.header}>
         <div className={css.title}>
-          {selection === null ? t('details.title') : material?.name ?? selection.toolName ?? t('details.title')}
+          {selection === null || callId === undefined ? t('sidePanel.title') : material?.name ?? selection.toolName ?? t('details.title')}
         </div>
         <button
           type="button" className={css.close} aria-label={t('details.close')}
-          onClick={() => { closeDetails() }}
+          onClick={() => {
+            window.dispatchEvent(new CustomEvent('dsh/side-panel-state', { detail: { open: false } }))
+            closeDetails()
+          }}
         >
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden>
             <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -92,7 +146,7 @@ export function DetailsPanel({ useSession, useSessions, sessionId, useStore, ren
       </div>
       <div className={css.body}>
         {selection === null || callId === undefined
-          ? <div className={css.empty}>{t('details.empty')}</div>
+          ? <SidePanelShell t={t} />
           : material === null
             ? <div className={css.empty}>{t('details.notInWindow')}</div>
             : (

@@ -76,19 +76,67 @@ describe('ui-settings apply', () => {
     declare(b.slots)
     await b.ctx.plugin({ inject: [...inject], apply }).await()
     const { sections } = injectedOf(b.slots).hooks
-    // This package registers the General section itself; every other section
-    // arrives from a feature registrant.
-    const GENERAL = { id: 'general', order: 0, label: 'general.nav' }
-    expect(sections.getSnapshot()).toEqual([GENERAL])
+    // The shell owns the Codex-style settings map. Feature registrants only
+    // determine whether a built-in row mounts real content or a placeholder.
+    const builtInIds = [
+      'general',
+      'import',
+      'profile',
+      'appearance',
+      'voice',
+      'models',
+      'agent-presets',
+      'pets',
+      'keyboard-shortcuts',
+      'usage-billing',
+      'account',
+      'plugins',
+      'browser',
+      'computer-control',
+      'hooks',
+      'connections',
+      'git',
+      'environment',
+      'worktrees',
+      'archived-chats',
+    ]
+    const initial = sections.getSnapshot()
+    expect(initial.map(row => row.id)).toEqual(builtInIds)
+    expect(initial[0]).toMatchObject({
+      id: 'general',
+      order: 0,
+      label: 'nav.general',
+      group: 'personal',
+      hasSection: true,
+      summary: 'summary.general',
+    })
+    expect(initial.find(row => row.id === 'models')).toMatchObject({
+      id: 'models',
+      group: 'personal',
+      hasSection: false,
+      summary: 'summary.configuration',
+    })
     b.slots.register({ name: 'settings.section', id: 'z', order: 20, label: 'Z' } as never, () => null)
     // No order and no label: both projection defaults apply.
     b.slots.register({ name: 'settings.section', id: 'a' } as never, () => null)
     const rows = sections.getSnapshot()
-    expect(rows).toEqual([
-      GENERAL,
-      { id: 'a', order: 0, label: '' },
-      { id: 'z', order: 20, label: 'Z' },
-    ])
+    expect(rows.map(row => row.id)).toEqual([...builtInIds, 'a', 'z'])
+    expect(rows.find(row => row.id === 'a')).toMatchObject({
+      id: 'a',
+      order: 500,
+      label: '',
+      group: 'custom',
+      hasSection: true,
+      summary: 'summary.custom',
+    })
+    expect(rows.find(row => row.id === 'z')).toMatchObject({
+      id: 'z',
+      order: 520,
+      label: 'Z',
+      group: 'custom',
+      hasSection: true,
+      summary: 'summary.custom',
+    })
     // Snapshot identity is stable until the ledger moves (uSES contract).
     expect(sections.getSnapshot()).toBe(rows)
     const listener = vi.fn()

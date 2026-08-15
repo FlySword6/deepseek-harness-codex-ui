@@ -296,6 +296,67 @@
   max-width: 0;
 }
 
+.homeNav {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 2px 14px;
+}
+
+.homeNavItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  border: none;
+  border-radius: 10px;
+  padding: 0 12px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+}
+
+.homeNavItem:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+  color: var(--dsw-alias-label-primary);
+}
+
+.homeNavItem:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary);
+  outline-offset: 2px;
+}
+
+.homeNavItem svg {
+  flex: none;
+}
+
+.homeNavLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.collapsed .homeNav {
+  gap: 12px;
+  margin: 0 0 12px;
+}
+
+.collapsed .homeNavItem {
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--dsw-alias-label-primary);
+}
+
 /* Region seat: always mounted so the foot never moves. Its trailing margin
    cancels the wide shell inset so the nested scrollbar can sit at the sidebar
    edge; the browser restores that inset inside its own rows. */
@@ -325,6 +386,7 @@
 }
 
 .settingsArea,
+.usageArea,
 .footerActions {
   flex: none;
   min-width: 0;
@@ -340,6 +402,7 @@
 }
 
 .collapsed .settingsArea,
+.collapsed .usageArea,
 .collapsed .footerActions {
   display: flex;
   justify-content: center;

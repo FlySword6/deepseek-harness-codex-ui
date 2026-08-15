@@ -1,131 +1,242 @@
-<h1 align="center">DeepSeek Harness Desktop</h1>
+# DeepSeek Harness Desktop Codex 风格展示版
 
-<p align="center">
-  <a href="https://github.com/anywhere-labs/deepseek-harness-desktop"><img src="https://img.shields.io/github/stars/anywhere-labs/deepseek-harness-desktop?style=flat&amp;label=%E2%98%85&amp;color=08C" alt="GitHub stars"></a>
-  <img src="https://img.shields.io/badge/Desktop-App-47848F?style=flat" alt="Desktop application">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2EA44F?style=flat" alt="MIT License"></a>
-  <a href="https://discord.gg/TJeGqKRNM"><img src="https://img.shields.io/badge/Discord-5865F2?style=flat&amp;logo=discord&amp;logoColor=white" alt="Join Discord"></a>
-  <img src="https://img.shields.io/badge/macOS%20%7C%20Windows-4493F8?style=flat-square" alt="Supported platforms: macOS and Windows">
-</p>
+这是基于 [anywhere-labs/deepseek-harness-desktop](https://github.com/anywhere-labs/deepseek-harness-desktop) 修改的桌面端展示版本。当前版本主要参考 Codex 桌面端的页面结构、侧边栏、设置页和对话体验，对 DeepSeek Harness Desktop 做了中文化和界面增强。
 
-<p align="center"><sub>中文 · <a href="README.en.md">English</a></sub></p>
+> 说明：本仓库当前重点是展示页面、交互入口和扩展接口预留。部分入口已经可以点击或发出事件，但具体业务能力尚待后续实现，例如拉取请求、站点、已安排任务、插件市场、真实额度查询和更完整的账号计费页。
 
-<h3 align="center">为DeepSeek Harness生态打造的现代化桌面端体验（<a href="#插件生态">插件</a>）</h3>
+## 展示截图
 
-<h4 align="center">
-  DeepSeek Harness 官方目前通过命令行启动本地 Web UI。本项目将服务启动、运行管理和桌面窗口整合为开箱即用的桌面体验，让用户无需配置 Node.js 或执行命令，即可直接使用。
-</h4>
+### 主页与额度展示
 
-<a id="run"></a>
+![DeepSeek Harness Desktop 主页](assets/codex-inspired-home.png)
 
-<h3 align="center"><a href="https://www.deepseekdesktop.com"><ins>Download Desktop</ins></a></h3>
+### Codex 风格设置页
 
-<p align="center">
-  <img src="assets/desktop-preview.png" alt="DeepSeek Harness Desktop 界面预览" width="100%">
-</p>
+![DeepSeek Harness Desktop 设置页](assets/codex-inspired-settings.png)
 
-## 主要功能
+## 本版本修改内容
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>Desktop</h3>
-      <p>把官方 DeepSeek Harness 的本地 Web UI 带到原生桌面。应用自动启动和管理本地 Harness 服务，集成系统托盘与桌面窗口，无需安装 Node.js 或执行命令。</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>手机远程控制 <img src="https://img.shields.io/badge/%E5%8D%B3%E5%B0%86%E6%8E%A8%E5%87%BA-F59E0B?style=flat-square" alt="即将推出"></h3>
-      <p>通过 iOS 和 Android 远程连接 Desktop，在手机上发起任务、查看 Agent 进度，并在需要时继续跟进。</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>插件市场 <img src="https://img.shields.io/badge/%E5%8D%B3%E5%B0%86%E6%8E%A8%E5%87%BA-F59E0B?style=flat-square" alt="即将推出"></h3>
-      <p>Harness 遵循“一切皆插件”的架构。桌面端插件市场将提供插件的发现、安装、更新和管理，让模型、工具、界面与工作流能力按需组合。</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>Channels <img src="https://img.shields.io/badge/%E5%8D%B3%E5%B0%86%E6%8E%A8%E5%87%BA-F59E0B?style=flat-square" alt="即将推出"></h3>
-      <p>接入微信、飞书、Discord、WhatsApp 等 IM 通道，直接在日常聊天工具中向 Agent 发起任务、接收进度并继续对话。</p>
-    </td>
-  </tr>
-</table>
+### 1. DeepSeek 品牌图标
 
-## 插件生态
+- 将桌面端图标替换为 DeepSeek 蓝色鲸鱼图标。
+- 同步更新桌面构建图标、资源图标和 Web public 资源。
+- 更新 packaging 相关测试校验，确保构建产物里的图标哈希匹配。
 
-DeepSeek Harness 基于 [Cordis](https://github.com/cordiverse/cordis) 构建，并采用“一切皆插件”的架构。模型适配器、工具注册表、会话日志和 Agent Loop 等核心能力都以插件参与运行，可以通过配置自由组合或替换；外部插件也可以通过 profile 与 bundle 接入现有运行时。详见官方的[架构说明](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md)和[插件管理文档](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/cli/reference/README.md#plugin-management)。
+相关文件：
 
-我们希望 Desktop 不只是一个独立的桌面封装，而是 DeepSeek Harness 插件生态中的桌面入口。后续计划将桌面能力按官方插件机制重新组织，让服务管理、系统集成和插件市场可以沿用 Harness 的组合方式接入。
+- `apps/desktop/build/icon.png`
+- `apps/desktop/resources/icon.png`
+- `apps/web/public/deepseek-whale.png`
+- `apps/desktop/tests/packaging-config.spec.ts`
 
-> **即将推出：** Desktop 目前还不是以 DeepSeek Harness 插件形式交付，上述插件化能力仍在开发中。
+### 2. 主页侧边栏改造
 
-## 与官方项目的关系
+参考 Codex 桌面端主页，对 DeepSeek Harness Desktop 左侧栏做了展示层改造：
 
-本项目基于 [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) 构建。
+- 保留原有「新会话」入口。
+- 新增主页导航入口：
+  - 拉取请求
+  - 站点
+  - 已安排
+  - 插件
+- 每个入口预留 `data-extension-id` 和事件分发，方便后续接入真实页面或插件系统。
+- 左下角设置按钮上方新增「额度使用情况」展示块。
+- 额度块当前使用占位数据，后续可接入 DeepSeek API 余额、花费和 Token 使用统计。
+- 折叠侧边栏时，额度展示自动变为鲸鱼图标入口。
 
-DeepSeek Harness 的核心能力、插件系统和 Web UI 来自官方项目。本项目主要负责：
+相关文件：
 
-- 桌面应用封装
-- 本地服务生命周期管理
-- 桌面窗口和系统托盘集成
-- macOS、Windows 安装包构建与发布
-- 桌面环境下的界面适配
+- `packages/client/ui-sidebar/src/client/SidebarRoot.tsx`
+- `packages/client/ui-sidebar/src/client/SidebarRoot.module.css`
+- `packages/client/ui-sidebar/src/client/contract/slots.ts`
+- `packages/client/ui-settings-general/src/client/SidebarUsageQuota.tsx`
+- `packages/client/ui-settings-general/src/client/usage-contract.ts`
 
-如果你希望通过命令行运行 Harness，或者参与核心功能开发，请优先查看官方仓库。
+### 3. 额度使用情况接口预留
 
-<a id="run-from-source"></a>
+新增 DeepSeek 使用情况数据契约，结构参考 DeepSeek API 常见余额和 Token 使用字段：
 
-## 开发
+- `estimatedCostUsd`：预估美元花费
+- `balance.balance_infos`：余额信息
+- `prompt_tokens`：输入 Token
+- `completion_tokens`：输出 Token
+- `total_tokens`：总 Token
+- `prompt_cache_hit_tokens` / `prompt_cache_miss_tokens`：缓存命中统计
 
-桌面端代码位于：
+当前实现使用 placeholder 数据，真实 API 调用可后续通过 `DeepSeekUsageAdapter` 接入。
 
-```text
-apps/desktop
+相关文件：
+
+- `packages/client/ui-settings-general/src/client/usage-contract.ts`
+- `packages/client/ui-settings-general/src/client/SidebarUsageQuota.tsx`
+- `packages/client/ui-settings-general/src/client/DeepSeekUsageCard.tsx`
+
+### 4. Codex 风格设置页
+
+设置页左侧导航参考 Codex 设置页面，按分组展示：
+
+- 个人
+- 集成
+- 编码
+- 已归档
+- 扩展
+
+内置设置入口包括：
+
+- 常规
+- 导入
+- 个人资料
+- 外观
+- 语音
+- 配置
+- 个性化
+- 宠物
+- 键盘快捷键
+- 使用情况和计费
+- 账户
+- 插件
+- 浏览器
+- 电脑操控
+- 钩子
+- 连接
+- Git
+- 环境
+- Worktrees
+- 已归档的聊天
+
+其中已有真实设置页的入口继续使用原实现；尚未实现的页面会展示功能壳，包含摘要、状态标签和操作按钮，为后续实现预留接口。
+
+相关文件：
+
+- `packages/client/ui-settings-general/src/client/SettingsRoot.tsx`
+- `packages/client/ui-settings-general/src/client/SettingsRoot.module.css`
+- `packages/client/ui-settings-general/src/client/settings-navigation.ts`
+- `packages/client/ui-settings-general/src/client/SettingsPlaceholderSection.tsx`
+- `packages/client/ui-settings-general/src/client/locales.ts`
+
+### 5. 对话主页顶部与右侧面板入口
+
+参考 Codex 主页，在对话顶部增加三个展示按钮：
+
+- 切换置顶摘要
+- 切换底部面板显示
+- 显示或隐藏侧边栏
+
+右侧面板界面预留了文件、侧边聊天、浏览器和终端等入口。当前主要完成展示和事件接口，具体业务能力待后续接入。
+
+相关文件：
+
+- `packages/client/ui-conversation/src/client/skeleton/HomeHeaderUtilities.tsx`
+- `packages/client/ui-conversation/src/client/skeleton/HomeHeaderUtilities.module.css`
+- `packages/client/ui-conversation/src/client/skeleton/DetailsPanel.tsx`
+- `packages/client/ui-conversation/src/client/skeleton/DetailsPanel.module.css`
+
+### 6. 中文思考展示
+
+安装并合入了来自 `FlySword6/deepseek-harness-zh-reasoning` 的中文展示改造：
+
+- 将 reasoning 标题本地化。
+- 中文环境下显示为「思考」。
+- 保留英文环境下的 `Think`。
+
+相关文件：
+
+- `packages/client/ui-conversation/src/client/chat/ReasoningRow.tsx`
+- `packages/client/ui-conversation/src/client/chat/reasoning-display-translation.ts`
+- `packages/client/ui-conversation/src/client/locales.ts`
+
+## 扩展接口说明
+
+当前版本为了后续开发预留了多个稳定入口：
+
+| 区域 | 预留入口 | 当前状态 |
+| --- | --- | --- |
+| 主页导航 | `dsh/sidebar-home-nav` | 点击后分发入口 id |
+| 额度展示 | `dsh/sidebar-usage/open` | 点击后分发 usage source |
+| 额度数据 | `DeepSeekUsageAdapter` | 当前为 placeholder |
+| 设置页 | `settings.section` | 已支持真实 section 与占位 section 混排 |
+| 右侧面板 | header utility buttons | 当前为展示壳 |
+
+后续可以在这些入口上继续接入真实功能，不需要重写主要布局。
+
+## 安装与本地启动
+
+### 环境要求
+
+- Node.js `^22.19.0` 或 `>=24.0.0`
+- pnpm `11.7.0`
+- Windows、macOS 或 Linux 桌面环境
+
+建议使用 Corepack 管理 pnpm：
+
+```bash
+corepack enable
+corepack prepare pnpm@11.7.0 --activate
 ```
 
-安装依赖并启动桌面应用：
+### 克隆仓库
 
-```sh
+```bash
+git clone https://github.com/FlySword6/deepseek-harness-desktop.git
+cd deepseek-harness-desktop
+```
+
+### 安装依赖
+
+```bash
 pnpm install
+```
+
+### 启动桌面端
+
+```bash
 pnpm run dev:desktop
 ```
 
-## 社区交流
+桌面端会启动 Electron 应用，并在本机自动拉起 DeepSeek Harness Web 服务。
 
-可选择常用的平台参与讨论，交流使用问题、插件开发和项目进展。
+### 仅构建检查
 
-<table>
-  <thead>
-    <tr>
-      <th align="center">微信群</th>
-      <th align="center">QQ群</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center"><img src="assets/community-wechat-group.png" alt="DeepSeek Harness Desktop 微信群二维码" width="180" height="180"></td>
-      <td align="center"><img src="assets/community-qq-group.jpg" alt="DeepSeek Harness Desktop QQ群二维码" width="180" height="180"></td>
-    </tr>
-  </tbody>
-</table>
+```bash
+pnpm exec tsc -b tsconfig.client.json
+pnpm run build
+```
 
-Discord：[加入 DeepSeek Harness Desktop 社区](https://discord.gg/TJeGqKRNM)
+### 打包桌面目录版
 
-## 友情链接
+```bash
+pnpm run package:desktop
+```
 
-这里收录 DeepSeek Harness 生态项目及开发者工具。
+## 本次验证
 
-| 项目 | 简介 | 链接 |
-| --- | --- | --- |
-| DeepSeek Harness 橙皮书 | DeepSeek Harness 社区实测手册。 | [GitHub](https://github.com/alchaincyf/deepseek-harness-orange-book) |
-| Awesome DSH Plugin | DeepSeek Harness 社区插件精选列表。 | [GitHub](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) · [官网](https://awesome-dsh-plugin.com) |
-| dsh-web-ui | DeepSeek Harness Web UI 插件与皮肤合集。 | [GitHub](https://github.com/zhu1090093659/dsh-web-ui) · [展示站](https://gallery.dsh-market.com) |
-| dsh-TUI | DeepSeek Harness 全屏交互式终端界面。 | [GitHub](https://github.com/ccch1mneyyy/dsh-TUI) |
-| Agents-Anywhere | 从手机远程控制电脑上的 Coding Agent。 | [GitHub](https://github.com/anywhere-labs/Agents-Anywhere) |
-| MkSaaS · TanStarter（赞助商） | 面向独立开发者的商业 SaaS 启动模板。MkSaaS 基于 Next.js，TanStarter 基于 TanStack Start 与 Cloudflare，内置 AI、认证、支付和后台等常用能力。 | [MkSaaS](https://mksaas.com) · [TanStarter](https://tanstarter.dev) |
+当前修改已在本地完成以下验证：
 
-<sub>如果希望收录您的项目，欢迎加入微信群并私信 @王博升Benson。</sub>
+```bash
+pnpm exec vitest run packages/client/ui-sidebar/tests/apply.client.spec.tsx packages/client/ui-sidebar/tests/sidebar-root.client.spec.tsx packages/client/ui-sidebar/tests/sidebar-snapshot.client.spec.tsx packages/client/ui-settings-general/tests/apply.client.spec.ts packages/client/ui-settings-general/tests/settings-root.client.spec.tsx packages/client/ui-settings-general/tests/shell.client.spec.ts
+pnpm exec tsc -b tsconfig.client.json
+pnpm run build
+```
 
-## License
+验证结果：
 
-本项目遵循 [MIT License](LICENSE)。
+- 定向测试：45 passed
+- TypeScript client build：通过
+- 全量 build：通过
 
-> 本项目是基于 DeepSeek Harness 构建的社区桌面版本，并非 DeepSeek 官方产品。
+## 当前限制
+
+- 拉取请求、站点、已安排、插件等主页入口当前为展示和事件壳。
+- 额度使用情况当前为占位数据，尚未接入真实 DeepSeek API。
+- 设置页中部分页面为占位壳，后续需要补充真实数据读写逻辑。
+- 右侧面板入口当前展示结构已完成，文件、浏览器、终端等具体能力待接入。
+- 本项目是社区改造展示版，不代表 DeepSeek 官方产品。
+
+## 项目来源与许可
+
+本项目基于：
+
+- [anywhere-labs/deepseek-harness-desktop](https://github.com/anywhere-labs/deepseek-harness-desktop)
+- [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)
+
+许可协议沿用原项目的 [MIT License](LICENSE)。

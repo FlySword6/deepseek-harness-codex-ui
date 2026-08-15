@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import type {
   SidebarFooterActionOwnerProps, SidebarRootComponentProps, SidebarSectionOwnerProps,
-  SidebarSettingsOwnerProps,
+  SidebarSettingsOwnerProps, SidebarUsageOwnerProps,
 } from '../src/client/contract/slots.ts'
 import { SidebarRoot } from '../src/client/SidebarRoot.tsx'
 import { en } from '../src/client/locales.ts'
@@ -25,6 +25,7 @@ function mountShell({ collapsed = false, width = 300 }: { collapsed?: boolean; w
   const startSession = vi.fn()
   const toggleSidebar = vi.fn()
   let regionOwner: SidebarSectionOwnerProps | undefined
+  let usageOwner: SidebarUsageOwnerProps | undefined
   let settingsOwner: SidebarSettingsOwnerProps | undefined
   let footerActionOwner: SidebarFooterActionOwnerProps | undefined
   let current = { collapsed, width }
@@ -35,8 +36,12 @@ function mountShell({ collapsed = false, width = 300 }: { collapsed?: boolean; w
       startSession={startSession} toggleSidebar={toggleSidebar} t={t}
       renderSlot={((
         key: string,
-        owner: SidebarFooterActionOwnerProps | SidebarSectionOwnerProps | SidebarSettingsOwnerProps,
+        owner: SidebarFooterActionOwnerProps | SidebarSectionOwnerProps | SidebarSettingsOwnerProps | SidebarUsageOwnerProps,
       ) => {
+        if (key === 'sidebar.usage') {
+          usageOwner = owner
+          return <div data-testid="usage-seat" data-wide={owner.wide} />
+        }
         if (key === 'sidebar.settings') {
           settingsOwner = owner
           return <div data-testid="settings-seat" data-wide={owner.wide} />
@@ -61,6 +66,10 @@ function mountShell({ collapsed = false, width = 300 }: { collapsed?: boolean; w
     settingsOwner: () => {
       if (settingsOwner === undefined) throw new Error('settings owner not rendered')
       return settingsOwner
+    },
+    usageOwner: () => {
+      if (usageOwner === undefined) throw new Error('usage owner not rendered')
+      return usageOwner
     },
     footerActionOwner: () => {
       if (footerActionOwner === undefined) throw new Error('footer action owner not rendered')
@@ -92,10 +101,28 @@ describe('SidebarRoot shell', () => {
     expect(b.toggleSidebar).toHaveBeenCalledOnce()
   })
 
+  it('renders Codex-style home navigation entries with extension events', () => {
+    mountShell()
+    const listener = vi.fn<(event: Event) => void>()
+    window.addEventListener('dsh/sidebar-home-nav', listener)
+
+    expect(screen.getByRole('navigation', { name: 'Home navigation' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Pull requests' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Sites' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Scheduled' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Plugins' }))
+
+    expect(listener).toHaveBeenCalledTimes(4)
+    expect((listener.mock.calls[0]![0] as CustomEvent).detail).toEqual({ id: 'pull-requests' })
+    expect((listener.mock.calls[3]![0] as CustomEvent).detail).toEqual({ id: 'plugins' })
+    window.removeEventListener('dsh/sidebar-home-nav', listener)
+  })
+
   it('hands the region its wide flag and clamps expandSidebar to the collapsed state', () => {
     const b = mountShell()
     expect(b.regionOwner().wide).toBe(true)
     // The settings seat rides the same wide flag (ui-settings renders the row).
+    expect(b.usageOwner().wide).toBe(true)
     expect(b.settingsOwner().wide).toBe(true)
     expect(b.footerActionOwner().wide).toBe(true)
     // Expanded: the request is a no-op (no accidental collapse).
@@ -112,6 +139,7 @@ describe('SidebarRoot shell', () => {
     vi.advanceTimersByTime(200)
     b.rerender({})
     expect(b.regionOwner().wide).toBe(false)
+    expect(b.usageOwner().wide).toBe(false)
     expect(b.footerActionOwner().wide).toBe(false)
     expect(screen.getByTestId('region')).toBeTruthy()
     b.regionOwner().expandSidebar()

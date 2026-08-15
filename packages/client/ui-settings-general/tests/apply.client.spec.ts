@@ -10,6 +10,8 @@ import { CloseLabel, HeaderContent, TriggerContent } from '../src/client/chrome.
 import { GeneralSection } from '../src/client/GeneralSection.tsx'
 import { SettingsDocumentAction } from '../src/client/SettingsDocumentAction.tsx'
 import type { SettingsDocumentActionInjected } from '../src/client/SettingsDocumentAction.tsx'
+import { SidebarUsageQuota } from '../src/client/SidebarUsageQuota.tsx'
+import type { SidebarUsageQuotaInjected } from '../src/client/SidebarUsageQuota.tsx'
 
 // The service reads its initial locale from the browser; these specs assert
 // the shipped Chinese copy, so they state the browser they assume.
@@ -17,6 +19,7 @@ usePinnedBrowserLanguages('zh-CN')
 
 /** The seats this plugin fills for a loopback browser (slot name → expected component). */
 const SEATS = [
+  ['sidebar.usage', SidebarUsageQuota],
   ['settings.trigger', TriggerContent],
   ['settings.header', HeaderContent],
   ['settings.action', SettingsDocumentAction],
@@ -57,6 +60,7 @@ function declare(slots: SlotRegistry): () => void {
     {
       name: 'root',
       children: {
+        'sidebar.usage': { kind: 'single', scope: 'root' },
         'settings.trigger': { kind: 'single', scope: 'root' },
         'settings.header': { kind: 'single', scope: 'root' },
         'settings.action': { kind: 'list', scope: 'root' },
@@ -88,7 +92,7 @@ describe('ui-settings-general apply', () => {
     const entry = generalEntry(before.slots)!
     expect(entry.options).toMatchObject({ id: 'general', order: 0 })
     // The nav label is a locale-following thunk; owners resolve at read time.
-    expect(resolveSlotLabel(entry.options.label)).toBe('通用设置')
+    expect(resolveSlotLabel(entry.options.label)).toBe('常规')
     expect(before.slots.spec('settings.general.item')).toEqual({ kind: 'list', scope: 'root' })
     expect(before.slots.entries('settings.general.item')).toEqual([])
     // The onboarding hole stays declared for feature-owned steps; this plugin
@@ -98,6 +102,10 @@ describe('ui-settings-general apply', () => {
     const actionInjected = (action.inject as unknown as () => SettingsDocumentActionInjected)()
     expect(actionInjected.controller.store.getSnapshot().status).toBe('idle')
     expect(actionInjected.useSnapshot).toEqual(expect.any(Function))
+    const usage = before.slots.entries('sidebar.usage')[0]!
+    const usageInjected = (usage.inject as unknown as () => SidebarUsageQuotaInjected)()
+    expect(usageInjected.usage.source).toBe('placeholder')
+    expect(usageInjected.copy.title).toBe('额度使用情况')
     // Copy rides the standard locale seat: every seat declares the namespace.
     for (const [name] of SEATS) {
       expect(before.slots.entries(name)[0]!.locale).toBe('settings')
@@ -146,7 +154,7 @@ describe('ui-settings-general apply', () => {
     })
     expect(resolveSlotLabel(generalEntry(b.slots)!.options.label)).toBe('General')
     b.locale.setLocale('zh')
-    expect(resolveSlotLabel(generalEntry(b.slots)!.options.label)).toBe('通用设置')
+    expect(resolveSlotLabel(generalEntry(b.slots)!.options.label)).toBe('常规')
   })
 
   it('refreshes loaded document availability on reconnect without reading it eagerly', async () => {

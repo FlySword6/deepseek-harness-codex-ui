@@ -35,6 +35,8 @@ import { queueDockEntry } from './queue/QueueDock.tsx'
 import { ConversationRoot } from './skeleton/ConversationRoot.tsx'
 import { ConversationSession, ConversationSessionHeader } from './skeleton/ConversationSession.tsx'
 import { DetailsPanel } from './skeleton/DetailsPanel.tsx'
+import { HomeHeaderUtilities } from './skeleton/HomeHeaderUtilities.tsx'
+import type { HomeHeaderUtilitiesInjected } from './skeleton/HomeHeaderUtilities.tsx'
 import { en, NS, zh, type ConversationKey } from './locales.ts'
 import { registerConversationNodes } from './conversation-nodes/register.ts'
 import { registerChatNodeRenderers } from './chat/register-node-renderers.ts'
@@ -267,6 +269,17 @@ export function apply(ctx: Context): void {
       open: (id) => { sessions.open(id) },
     }),
   }, ConversationSessionHeader)
+
+  slots.register({
+    name: 'conversation.session.header.utilities',
+    id: 'home-shell-utilities',
+    order: 100,
+    locale: NS,
+    inject: (): HomeHeaderUtilitiesInjected => ({
+      openSidePanel: () => { layout.openDetails() },
+      closeSidePanel: () => { layout.closeDetails() },
+    }),
+  }, HomeHeaderUtilities)
 
   // The default composer body: its own single slot inside the composer
   // chain's fallback. Public machine surface arrives via the

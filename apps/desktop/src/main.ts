@@ -70,6 +70,13 @@ function trayImage(): Electron.NativeImage {
   return image
 }
 
+/** Resolve the platform window/application icon from checkout or packaged resources. */
+function appIconPath(): string {
+  return app.isPackaged
+    ? join(process.resourcesPath, 'desktop-resources/icon.png')
+    : join(DESKTOP_DIR, 'build/icon.png')
+}
+
 function isExternalUrl(raw: string): boolean {
   try {
     const url = new URL(raw)
@@ -128,6 +135,7 @@ async function createMainWindow(): Promise<BrowserWindow> {
       backgroundColor: '#00000000',
     }),
     title: APP_NAME,
+    icon: appIconPath(),
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
