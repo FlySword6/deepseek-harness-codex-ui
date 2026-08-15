@@ -177,8 +177,8 @@ corepack prepare pnpm@11.7.0 --activate
 ### 克隆仓库
 
 ```bash
-git clone https://github.com/FlySword6/deepseek-harness-desktop.git
-cd deepseek-harness-desktop
+git clone https://github.com/FlySword6/deepseek-harness-codex-ui.git
+cd deepseek-harness-codex-ui
 ```
 
 ### 安装依赖
