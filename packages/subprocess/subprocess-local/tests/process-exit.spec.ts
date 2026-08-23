@@ -30,6 +30,7 @@ function processExists(pid: number): boolean {
 async function readTree(path: string): Promise<TreeState> {
   return vi.waitFor(async () => {
     const text = await readFile(path, 'utf8')
+    if (text.trim() === '') throw new Error('managed-tree state is not published yet')
     const state = JSON.parse(text) as Partial<TreeState>
     if (!Number.isSafeInteger(state.root) || !Number.isSafeInteger(state.descendant)
       || (state.root ?? 0) <= 0 || (state.descendant ?? 0) <= 0 || state.root === state.descendant) {
