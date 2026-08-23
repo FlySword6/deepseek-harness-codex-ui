@@ -84,7 +84,7 @@ jobs:
           echo "has_key=true" >> "$GITHUB_OUTPUT"
           echo "DEEPSEEK_API_KEY_EXTERNAL is configured."
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v5
         if: steps.deepseek-key.outputs.has_key == 'true'
 
       - uses: actions/setup-node@v6
